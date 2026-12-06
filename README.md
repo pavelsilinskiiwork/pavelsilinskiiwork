@@ -180,6 +180,7 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 📚 All Repositories
 
 <!--REPOS:START-->
+- [**ai-code-review**](https://github.com/pavelsilinskiiwork/ai-code-review) — _No description yet_ · `Python`
 - [**fastapi-render-cicd**](https://github.com/pavelsilinskiiwork/fastapi-render-cicd) — GitHub Actions pipeline: lint, tests on Python 3.11-3.13, Docker smoke test, then deploy to Render and verify the new commit is live · `Python`
 - [**llm-conversation-store**](https://github.com/pavelsilinskiiwork/llm-conversation-store) — Chat history for LLM apps on MongoDB and DynamoDB with TTL. One contract test suite, run against real databases in CI. · `Python`
 - [**llm-observability-stack**](https://github.com/pavelsilinskiiwork/llm-observability-stack) — Prometheus metrics, Grafana dashboard as code and tested alert rules for an LLM service, with a load script that breaks it on purpose. Docker Compose, promtool unit tests, CI. · `Python`
@@ -223,8 +224,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 💻 LeetCode
 
 <!--LEETCODE:START-->
-- ✅ 60 Easy · 147 Medium · 46 Hard
-- 🔥 Current streak: 57 days · 224 active days
+- ✅ 60 Easy · 148 Medium · 46 Hard
+- 🔥 Current streak: 57 days · 225 active days
 - 🏅 100 Days Badge 2026
 <!--LEETCODE:END-->
 
