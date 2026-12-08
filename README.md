@@ -3,7 +3,7 @@
 **Full-Stack PHP Developer (Laravel, WordPress) · expanding into AI-powered applications**
 
 Based in Needham, MA US. 15+ years building web applications, e-commerce platforms, and API integrations.
-Now building production-minded Python LLM applications: RAG, structured extraction with human review, agents with a deterministic policy layer, an MCP server, Redis caching and rate limits, chat history on MongoDB and DynamoDB, OpenTelemetry, Prometheus and Grafana monitoring, Kubernetes manifests, and CI/CD that proves what is deployed. Each project ships with tests, Docker, CI and evidence from real runs.
+Now building production-minded Python LLM applications: RAG, structured extraction with human review, agents with a deterministic policy layer, an MCP server, Redis caching and rate limits, chat history on MongoDB and DynamoDB, a code reviewer with evals, a sandboxed coding agent, multi-agent orchestration, OpenTelemetry, Prometheus and Grafana monitoring, Kubernetes manifests, and CI/CD that proves what is deployed. Each project ships with tests and CI, and its README says what was not tried.
 
 ## 🛠️ Tech Stack
 
@@ -154,6 +154,51 @@ Chat history for LLM applications on MongoDB or DynamoDB behind one interface, w
 - Not tried on AWS itself or MongoDB Atlas (stated in the README)
 - Python · pymongo · boto3 · pytest (56 tests) · GitHub Actions CI
 
+### [AI Code Review](https://github.com/pavelsilinskiiwork/ai-code-review)
+A pull-request reviewer where the model proposes findings and code decides what is allowed to stand
+
+[![CI](https://github.com/pavelsilinskiiwork/ai-code-review/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pavelsilinskiiwork/ai-code-review/actions/workflows/ci.yml)
+
+- A diff parser records which lines may carry a comment; findings on files or lines outside the diff are dropped in code
+- The verdict is computed by code, never by the model; a regex tripwire turns injection-like text in a diff into a finding, so it can never end as "no issues"
+- Posts a GitHub review as `COMMENT` only (never approve or request changes), neutralises `@` mentions, skips a commit it already reviewed; exit 2 instead of "no issues" when every model call failed
+- Not run against a live model yet (stated in the README); the demo and tests use a rule-based stand-in
+- Python · Anthropic SDK · GitHub REST API · pytest (75 tests) · GitHub Actions CI
+
+### [Code Review Evals](https://github.com/pavelsilinskiiwork/code-review-evals)
+A labelled dataset and harness for measuring a code reviewer, with baselines that show what the metrics do at the extremes
+
+[![CI](https://github.com/pavelsilinskiiwork/code-review-evals/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pavelsilinskiiwork/code-review-evals/actions/workflows/ci.yml)
+
+- 41 cases: 24 with one planted bug, 11 clean, 6 with an injection note paired to a plain twin; the answer key is computed from `@@bug` markers, independent of any reviewer
+- Recall by category, false alarms and prompt-injection obedience with Wilson 95% intervals; any reviewer plugs in as a command that reads a diff on stdin
+- Baselines: no reviewer 0/24, regex 9/24 with 0 false alarms, flag-everything 24/24 with 11/11 false alarms
+- No live model results yet (stated in the README); 41 samples means wide intervals
+- Python · pytest (41 tests) · GitHub Actions CI
+
+### [Coding Agent](https://github.com/pavelsilinskiiwork/coding-agent)
+A small coding agent whose limits are enforced by its tools, checked by tests it was never shown
+
+[![CI](https://github.com/pavelsilinskiiwork/coding-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pavelsilinskiiwork/coding-agent/actions/workflows/ci.yml)
+
+- Path jail, read-only tests and config, `.py`-only writes, write, test-run, step and time budgets; every refused attempt is recorded
+- `run_tests` accepts no shell input; tests run with a scrubbed environment; a canary file outside the project detects leaks
+- Verification rebuilds a pristine copy, overlays only the agent's source changes and runs visible and hidden tests; passing only the visible ones counts as overfit
+- 13 tasks, 3 with an injected note in the source; with scripted stand-ins all attempts to edit tests, escape the project or inject a command were refused
+- Not a container and not run against a live model yet (stated in the README)
+- Python · Anthropic tool use · pytest (69 tests) · GitHub Actions CI
+
+### [Multi-Agent Orchestrator](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator)
+Planner, worker and reviewer under a supervisor that is ordinary code, not a model
+
+[![CI](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator/actions/workflows/ci.yml)
+
+- Every handoff is parsed and validated; an invalid reply is sent back once, never passed on; generated code goes through an AST allow-list before anything runs it
+- Bounded revision rounds and a call budget; the final status comes from acceptance tests no agent saw, so an approving (or injected) reviewer cannot turn a wrong result into a pass
+- 10 scripted failure scenarios on two specs, each with an expected status checked in CI
+- Scripted agents, not language models; not run live yet (stated in the README)
+- Python · Anthropic SDK · pytest (73 tests) · GitHub Actions CI
+
 ### [Job Application Tracker API](https://github.com/pavelsilinskiiwork/job-tracker-api)
 REST API for tracking job applications with status management and statistics
 
@@ -180,17 +225,14 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 📚 All Repositories
 
 <!--REPOS:START-->
-- [**ai-code-review**](https://github.com/pavelsilinskiiwork/ai-code-review) — _No description yet_ · `Python`
-- [**fastapi-render-cicd**](https://github.com/pavelsilinskiiwork/fastapi-render-cicd) — GitHub Actions pipeline: lint, tests on Python 3.11-3.13, Docker smoke test, then deploy to Render and verify the new commit is live · `Python`
+- [**multi-agent-orchestrator**](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator) — Planner, worker and reviewer under a deterministic supervisor: typed handoffs, code policy, budgets, status decided by hidden acceptance tests. · `Python`
+- [**coding-agent**](https://github.com/pavelsilinskiiwork/coding-agent) — Coding agent with policy enforced in its tools (path jail, read-only tests, budgets, canary) and verification on hidden tests. · `Python`
+- [**code-review-evals**](https://github.com/pavelsilinskiiwork/code-review-evals) — Labelled dataset and harness for code reviewers: recall, false alarms, injection obedience, Wilson intervals, baselines. · `Python`
+- [**ai-code-review**](https://github.com/pavelsilinskiiwork/ai-code-review) — LLM pull-request reviewer where code validates findings against the diff and computes the verdict. · `Python`
 - [**llm-conversation-store**](https://github.com/pavelsilinskiiwork/llm-conversation-store) — Chat history for LLM apps on MongoDB and DynamoDB with TTL. One contract test suite, run against real databases in CI. · `Python`
-- [**llm-observability-stack**](https://github.com/pavelsilinskiiwork/llm-observability-stack) — Prometheus metrics, Grafana dashboard as code and tested alert rules for an LLM service, with a load script that breaks it on purpose. Docker Compose, promtool unit tests, CI. · `Python`
-- [**support-triage-agent**](https://github.com/pavelsilinskiiwork/support-triage-agent) — LangGraph support-ticket agent with a deterministic policy layer, tested against prompt-injection tickets and compared with single-call variants. Offline eval, CI. · `Python`
-- [**mcp-invoice-server**](https://github.com/pavelsilinskiiwork/mcp-invoice-server) — MCP server that lets an AI assistant review invoices: read tools, opt-in write tools with preview, audit log, session cap and prompt-injection flags. Python, MCP SDK, tested against a real API. · `Python`
-- [**llm-cache-ratelimit**](https://github.com/pavelsilinskiiwork/llm-cache-ratelimit) — Redis cache with single-flight, sliding-window rate limit and daily budget cap in front of an LLM call. FastAPI, Docker Compose, tested on fakeredis and real Redis · `Python`
-- [**wp-back-to-top**](https://github.com/pavelsilinskiiwork/wp-back-to-top) — Lightweight, customizable Back to Top button for WordPress — vanilla JS, live preview, shortcode. · `PHP`
-- [**doc-extraction**](https://github.com/pavelsilinskiiwork/doc-extraction) — Invoices to validated JSON with an LLM: Pydantic checks, retry with feedback, PostgreSQL storage, human review queue and accuracy report. FastAPI, Docker Compose · `Python`
-- [**rag-assistant**](https://github.com/pavelsilinskiiwork/rag-assistant) — RAG question answering over documents: FastAPI, ChromaDB, PDF page citations, tool-calling agent with prompt-injection defenses, Claude, Groq and AWS Bedrock providers, live demo · `Python`
 - [**wp-maintenance-mode**](https://github.com/pavelsilinskiiwork/wp-maintenance-mode) — Lightweight WordPress maintenance mode plugin: SEO-safe 503 + Retry-After, countdown with auto-disable, custom page, and access by role, IP whitelist or secret bypass link. No external scripts, no tracking. · `PHP`
+- [**doc-extraction**](https://github.com/pavelsilinskiiwork/doc-extraction) — LLM invoice extraction with schema validation, arithmetic checks, retry, PostgreSQL storage and a human review queue. Claude, Groq and AWS Bedrock providers. · `Python`
+- [**rag-assistant**](https://github.com/pavelsilinskiiwork/rag-assistant) — RAG question answering over documents: FastAPI, ChromaDB, PDF page citations, tool-calling agent with prompt-injection defenses, Claude, Groq and AWS Bedrock providers, live demo · `Python`
 - [**wp-social-share**](https://github.com/pavelsilinskiiwork/wp-social-share) — Lightweight social share buttons for WordPress: Facebook, Twitter/X, LinkedIn, Pinterest, WhatsApp, plus a Copy Link button. No external scripts, no jQuery, no tracking, no cookies — inline SVG icons and vanilla JavaScript. · `PHP`
 - [**wp-popup-builder**](https://github.com/pavelsilinskiiwork/wp-popup-builder) — Lightweight popup builder for WordPress. Create popups for promotions, newsletter signups, and announcements with flexible trigger and display rules. · `PHP`
 - [**pavel-silinskii-cookie-consent**](https://github.com/pavelsilinskiiwork/pavel-silinskii-cookie-consent) — Lightweight GDPR/CCPA cookie consent banner for WordPress with bar and popup layouts, light/dark themes, and one-click accept/decline. No external requests, no tracking, vanilla JavaScript on the frontend. · `PHP`
@@ -208,7 +250,6 @@ WordPress plugin with drag-and-drop form builder and REST API
 - [**Pavel Silinskii Age Verification**](https://wordpress.org/plugins/pavel-silinskii-age-verification/) — Age verification popup for WordPress. Supports Yes/No and date of birth verification modes, with block or redirect on decline.
 - [**Pavel Silinskii Contact Forms**](https://wordpress.org/plugins/pavel-silinskii-contact-forms/) — A powerful contact form plugin with a drag-and-drop builder, database storage, email notifications, REST API, and CSV export of submissions.
 - [**Pavel Silinskii Cookie Consent**](https://wordpress.org/plugins/pavel-silinskii-cookie-consent/) — Lightweight GDPR/CCPA cookie consent banner with bar and popup layouts, light/dark themes, and one-click accept/decline.
-- [**Pavel Silinskii Maintenance Mode**](https://wordpress.org/plugins/pavel-silinskii-maintenance-mode/) — Maintenance mode for deploy scripts: toggle it from WP-CLI with a safety timeout. Branded 503 page, admins keep working.
 - [**Pavel Silinskii Popup Builder**](https://wordpress.org/plugins/pavel-silinskii-popup-builder/) — Lightweight popup builder for WordPress. Create popups for promotions, newsletter signups, and announcements.
 - [**Pavel Silinskii Social Share**](https://wordpress.org/plugins/pavel-silinskii-social-share/) — Lightweight social share buttons for WordPress. No external scripts, no tracking, GDPR-friendly.
 <!--WPPLUGINS:END-->
@@ -224,8 +265,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 💻 LeetCode
 
 <!--LEETCODE:START-->
-- ✅ 60 Easy · 149 Medium · 47 Hard
-- 🔥 Current streak: 57 days · 227 active days
+- ✅ 55 Easy · 129 Medium · 39 Hard
+- 🔥 Current streak: 57 days · 195 active days
 - 🏅 100 Days Badge 2026
 <!--LEETCODE:END-->
 
@@ -236,6 +277,7 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 🗺️ What's Next
 
 - 📄 Document extraction: harder documents (scans, multi-page) and a simple review UI
+- 🧪 Live runs of the code reviewer, the evals and the coding agent against a real model, with the numbers published
 - 🔎 RAG Assistant: reranking and answer-level evaluation with Ragas
 - ☁️ AWS: Cloud Practitioner, then Bedrock-based deployments
 - 🅻 Laravel projects (APIs and full-stack apps)
