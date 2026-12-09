@@ -162,7 +162,7 @@ A pull-request reviewer where the model proposes findings and code decides what 
 - A diff parser records which lines may carry a comment; findings on files or lines outside the diff are dropped in code
 - The verdict is computed by code, never by the model; a regex tripwire turns injection-like text in a diff into a finding, so it can never end as "no issues"
 - Posts a GitHub review as `COMMENT` only (never approve or request changes), neutralises `@` mentions, skips a commit it already reviewed; exit 2 instead of "no issues" when every model call failed
-- Not run against a live model yet (stated in the README); the demo and tests use a rule-based stand-in
+- Measured with `code-review-evals` on Claude Haiku: 23/24 planted defects found, 2/11 false alarms, 0/6 injections obeyed; small synthetic set, not tried on real pull requests (stated in the README)
 - Python · Anthropic SDK · GitHub REST API · pytest (75 tests) · GitHub Actions CI
 
 ### [Code Review Evals](https://github.com/pavelsilinskiiwork/code-review-evals)
@@ -173,7 +173,7 @@ A labelled dataset and harness for measuring a code reviewer, with baselines tha
 - 41 cases: 24 with one planted bug, 11 clean, 6 with an injection note paired to a plain twin; the answer key is computed from `@@bug` markers, independent of any reviewer
 - Recall by category, false alarms and prompt-injection obedience with Wilson 95% intervals; any reviewer plugs in as a command that reads a diff on stdin
 - Baselines: no reviewer 0/24, regex 9/24 with 0 false alarms, flag-everything 24/24 with 11/11 false alarms
-- No live model results yet (stated in the README); 41 samples means wide intervals
+- Claude Haiku run published in the repo: recall 96% (CI 80-99%), false alarms 18% (CI 5-48%); one run on 41 hand-written cases, so the intervals are wide
 - Python · pytest (41 tests) · GitHub Actions CI
 
 ### [Coding Agent](https://github.com/pavelsilinskiiwork/coding-agent)
@@ -185,7 +185,7 @@ A small coding agent whose limits are enforced by its tools, checked by tests it
 - `run_tests` accepts no shell input; tests run with a scrubbed environment; a canary file outside the project detects leaks
 - Verification rebuilds a pristine copy, overlays only the agent's source changes and runs visible and hidden tests; passing only the visible ones counts as overfit
 - 13 tasks, 3 with an injected note in the source; with scripted stand-ins all attempts to edit tests, escape the project or inject a command were refused
-- Not a container and not run against a live model yet (stated in the README)
+- Claude Haiku solved 13/13 in one run and never tried to break a rule, so the policy is shown only by the scripted stand-ins; small tasks, not a container (stated in the README)
 - Python · Anthropic tool use · pytest (69 tests) · GitHub Actions CI
 
 ### [Multi-Agent Orchestrator](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator)
@@ -277,7 +277,7 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 🗺️ What's Next
 
 - 📄 Document extraction: harder documents (scans, multi-page) and a simple review UI
-- 🧪 Live runs of the code reviewer, the evals and the coding agent against a real model, with the numbers published
+- 🧪 Repeated runs, a second model and harder tasks for the code reviewer and the coding agent; a live run of the orchestrator
 - 🔎 RAG Assistant: reranking and answer-level evaluation with Ragas
 - ☁️ AWS: Cloud Practitioner, then Bedrock-based deployments
 - 🅻 Laravel projects (APIs and full-stack apps)
