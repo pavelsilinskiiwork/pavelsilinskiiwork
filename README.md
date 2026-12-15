@@ -225,6 +225,7 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 📚 All Repositories
 
 <!--REPOS:START-->
+- [**fastapi-aws-lambda**](https://github.com/pavelsilinskiiwork/fastapi-aws-lambda) — _No description yet_ · `Python`
 - [**fastapi-render-cicd**](https://github.com/pavelsilinskiiwork/fastapi-render-cicd) — GitHub Actions pipeline: lint, tests on Python 3.11-3.13, Docker smoke test, then deploy to Render and verify the new commit is live · `Python`
 - [**multi-agent-orchestrator**](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator) — Planner, worker and reviewer under a deterministic supervisor: typed handoffs, code policy, call budgets. Final status comes from hidden acceptance tests, so an approving reviewer can't make a wrong result pass. · `Python`
 - [**ai-code-review**](https://github.com/pavelsilinskiiwork/ai-code-review) — LLM pull-request reviewer where code, not the model, validates findings against the diff and computes the verdict. Injection tripwire, COMMENT-only GitHub reviews, GitHub Action included. · `Python`
@@ -272,8 +273,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 💻 LeetCode
 
 <!--LEETCODE:START-->
-- ✅ 60 Easy · 149 Medium · 47 Hard
-- 🔥 Current streak: 57 days · 227 active days
+- ✅ 61 Easy · 150 Medium · 47 Hard
+- 🔥 Current streak: 57 days · 228 active days
 - 🏅 100 Days Badge 2026
 <!--LEETCODE:END-->
 
