@@ -225,8 +225,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 📚 All Repositories
 
 <!--REPOS:START-->
-- [**fastapi-aws-lambda**](https://github.com/pavelsilinskiiwork/fastapi-aws-lambda) — _No description yet_ · `Python`
 - [**fastapi-render-cicd**](https://github.com/pavelsilinskiiwork/fastapi-render-cicd) — GitHub Actions pipeline: lint, tests on Python 3.11-3.13, Docker smoke test, then deploy to Render and verify the new commit is live · `Python`
+- [**fastapi-aws-lambda**](https://github.com/pavelsilinskiiwork/fastapi-aws-lambda) — _No description yet_ · `Python`
 - [**multi-agent-orchestrator**](https://github.com/pavelsilinskiiwork/multi-agent-orchestrator) — Planner, worker and reviewer under a deterministic supervisor: typed handoffs, code policy, call budgets. Final status comes from hidden acceptance tests, so an approving reviewer can't make a wrong result pass. · `Python`
 - [**ai-code-review**](https://github.com/pavelsilinskiiwork/ai-code-review) — LLM pull-request reviewer where code, not the model, validates findings against the diff and computes the verdict. Injection tripwire, COMMENT-only GitHub reviews, GitHub Action included. · `Python`
 - [**code-review-evals**](https://github.com/pavelsilinskiiwork/code-review-evals) — Labelled dataset and harness for evaluating code reviewers: recall by bug category, false alarms, prompt-injection obedience, Wilson intervals and baselines. Any reviewer plugs in as a command. · `Python`
@@ -273,8 +273,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 💻 LeetCode
 
 <!--LEETCODE:START-->
-- ✅ 61 Easy · 151 Medium · 48 Hard
-- 🔥 Current streak: 57 days · 230 active days
+- ✅ 61 Easy · 151 Medium · 49 Hard
+- 🔥 Current streak: 57 days · 231 active days
 - 🏅 100 Days Badge 2026
 <!--LEETCODE:END-->
 
