@@ -273,8 +273,8 @@ WordPress plugin with drag-and-drop form builder and REST API
 ## 💻 LeetCode
 
 <!--LEETCODE:START-->
-- ✅ 61 Easy · 151 Medium · 49 Hard
-- 🔥 Current streak: 57 days · 231 active days
+- ✅ 61 Easy · 151 Medium · 50 Hard
+- 🔥 Current streak: 57 days · 232 active days
 - 🏅 100 Days Badge 2026
 <!--LEETCODE:END-->
 
